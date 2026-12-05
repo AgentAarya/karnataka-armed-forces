@@ -1,2 +1,2 @@
-# SENTINEL V2
-Independent student defence heritage exhibition by Aarya and Isaac R D. Mobile-first static GitHub Pages website. Original frontend replaced. Photography is remotely hosted by Wikimedia Commons; licenses and credits are in the website. Opening is an animated photographic composite, not live footage. No tracking or backend.
+# SENTINEL III
+Karnataka × Indian Armed Forces. Independent school exhibition by Aarya and Isaac R D. Mobile-first monochrome design; source-linked service chapters and timelines; photo-based Tejas gallery; refreshable cinematic photo composite; local progress and PDF certificate. Images are externally hosted by Wikimedia Commons. No backend or tracking.
