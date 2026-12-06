@@ -1,0 +1,66 @@
+/* SENTINEL XVI — Remembrance: antique gold and candlelight.
+   Only the memorial and its own cinematic entrance are themed. */
+#remembrance.memorial {
+  background: radial-gradient(ellipse at 50% 53%, #4d3b1c55 0%, transparent 53%),
+              linear-gradient(155deg, #231e15, #15130f 62%, #1b1811) !important;
+  border-top-color: #75603a;
+}
+#remembrance .section-label { color: #d6c38e; border-color: #655334; }
+#remembrance h2 { color: #f1e6ca; }
+#remembrance p { color: #dcd0b4; }
+#remembrance a { color: #e6ca88; text-underline-offset: 4px; }
+#remembrance .flame-stage { position: relative; isolation: isolate; }
+#remembrance .flame-stage:before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: min(330px, 100%); height: 200px; left: 50%; top: -12px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 63%, #c4984125, transparent 68%);
+  animation: remembrance-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes remembrance-breathe { from { opacity: .55; } to { opacity: 1; } }
+#remembrance .plinth {
+  background: linear-gradient(180deg, #67563a, #29241a);
+  border-top-color: #b19a61;
+  box-shadow: 0 10px 24px #0005;
+}
+#remembrance .flame i:first-child {
+  background: linear-gradient(0deg, #f6be60, #d29b47 48%, #d5ae6d);
+}
+#remembrance .flame i:nth-child(2) { background: #fce1a3; }
+#remembrance .flame i:nth-child(3) { background: #fff4cf; }
+#remembrance .flame.lit {
+  filter: drop-shadow(0 0 12px #ffbc5680) drop-shadow(0 0 27px #c9923b66);
+  animation: remembrance-flicker 2.6s ease-in-out infinite alternate;
+}
+#remembrance .flame.lit i:first-child {
+  background: linear-gradient(0deg, #ffe3a3, #e9ad50 47%, #cf8e39);
+}
+@keyframes remembrance-flicker {
+  0%, 100% { transform: scale(1,1) rotate(-1deg); }
+  30% { transform: scale(.97,1.035) rotate(1.5deg); }
+  67% { transform: scale(1.025,.98) rotate(-.5deg); }
+}
+#remembrance .outline {
+  background: #302819; border-color: #a18a50; color: #f1e6ca;
+  min-height: 44px; transition: background .25s, border-color .25s;
+}
+#remembrance .outline:hover, #remembrance .outline[aria-pressed="true"] {
+  background: #514027; border-color: #d1b473; color: #fff0c9;
+}
+#remembrance #tribute { color: #e9cf91; }
+#remembrance a:focus-visible, #remembrance button:focus-visible {
+  outline: 2px solid #ecd08f; outline-offset: 4px;
+}
+.motion-scene:has(+ #remembrance) { background: #15120d; border-color: #655334; }
+.motion-scene:has(+ #remembrance):before {
+  background: radial-gradient(ellipse at 45% 40%, #a5853b48, transparent 48%),
+              radial-gradient(ellipse at 75% 70%, #c3a05b26, transparent 42%);
+}
+.motion-scene:has(+ #remembrance):after { background: linear-gradient(0deg, #15120d, transparent 50%, #15120d); }
+.motion-scene:has(+ #remembrance) span { color: #d6c38e; }
+.motion-scene:has(+ #remembrance) strong { color: #f1e6ca; }
+.motion-scene:has(+ #remembrance) i { background: #bda36a; }
+@media (prefers-reduced-motion: reduce) {
+  #remembrance .flame-stage:before, #remembrance .flame.lit { animation: none !important; }
+  #remembrance .outline { transition: none; }
+}
