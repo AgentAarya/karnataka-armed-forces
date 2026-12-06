@@ -1,0 +1,38 @@
+/* SENTINEL XVI: dedicated model space, normal page flow, 44px touch targets. */
+.flagship .cin-layout{display:block}
+.flagship .cin-pin{position:relative;top:auto;height:auto}
+.flagship .cin-viewport{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(260px,58svh) auto auto auto;height:auto;overflow:hidden;min-height:0;max-height:none}
+.flagship .cin-top,.flagship .cin-state,.flagship .cin-caption,.flagship .cin-actions,.flagship .cin-webgl,.flagship .cin-help{position:relative;inset:auto;max-width:none;min-width:0}
+.flagship .cin-top{grid-row:1;padding:14px 20px;font-size:12px}
+.flagship .cin-state{grid-row:2;margin:0 20px;padding:4px 8px;justify-self:start;font-size:12px}
+.flagship .cin-webgl{grid-row:3;width:100%;height:100%;pointer-events:auto}
+.flagship .cin-webgl canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y!important}
+.flagship .cin-webgl canvas:focus-visible{outline:3px solid #e4ce96;outline-offset:-4px}
+.flagship .cin-shade{display:none}
+.flagship .cin-caption{grid-row:4;padding:12px 20px;pointer-events:none;background:#10171e}
+.flagship .cin-caption h4,.flagship .is-orbit .cin-caption h4{font-size:clamp(23px,3vw,36px);margin:0 0 8px}
+.flagship .cin-caption p,.flagship .is-orbit .cin-caption p{font-size:16px;display:block;max-width:760px}
+.flagship .cin-kicker{display:none}
+.flagship .cin-actions{grid-row:5;padding:8px 20px;gap:8px;background:#10171e}
+.flagship .cin-actions button,.flagship .cin-actions>button,.flagship .cin-actions .cin-zoom-in,.flagship .cin-actions .cin-zoom-out{min-height:44px;min-width:44px;padding:10px 14px;font-size:14px}
+.flagship .cin-actions button:focus-visible{outline:3px solid #e4ce96;outline-offset:2px}
+.flagship .cin-scenes{display:none}
+.flagship .cin-help{grid-row:6;font-size:14px;line-height:1.5;margin:0;padding:8px 20px 18px;color:#c5cfd8}
+.flagship .cin-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));visibility:visible;pointer-events:none;min-height:0;gap:16px;padding:24px 20px;background:#10171e}
+.flagship .cin-step{height:auto;min-height:0;padding:12px;border:0;justify-content:start}
+.flagship .cin-step h4{font-size:22px}.flagship .cin-step p{font-size:16px}.flagship .cin-step button{display:none}
+.flagship .cin-viewport:fullscreen,.flagship .cin-viewport.is-expanded{height:100dvh;width:100vw;max-height:none;grid-template-rows:auto auto minmax(80px,1fr) auto auto auto;overflow-y:auto}
+.flagship .cin-viewport.is-expanded{position:fixed;inset:0;z-index:1000}
+.flagship .cin-fallback{position:relative;inset:auto;max-width:none;margin:12px 20px}
+.flagship-links small,.flagship-links span{font-size:12px}.flagship-links strong{font-size:clamp(17px,2.4vw,23px)}
+@media(max-width:779px){.flagship .cin-viewport{grid-template-rows:auto auto minmax(260px,46svh) auto auto auto}.flagship .cin-rail{grid-template-columns:1fr 1fr}.flagship .cin-actions{padding:8px 12px;gap:6px}.flagship .cin-actions>button{flex:1 1 auto}.flagship .cin-caption{padding:12px}.flagship .cin-top{padding:12px;font-size:12px}.flagship .cin-state{margin:0 12px}.flagship .cin-help{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.flagship .cin-webgl,.flagship .cin-poster{transition:none}}
+
+.flagship .cin-viewport.is-orbit .cin-webgl canvas,.flagship .cin-webgl canvas{touch-action:pan-y!important}
+.flagship .cin-viewport .cin-poster{position:absolute;top:0;left:0;object-fit:cover;z-index:-1}
+.flagship .cin-viewport.is-expanded{z-index:10000}
+.flagship .cin-viewport:fullscreen .cin-caption,.flagship .cin-viewport.is-expanded .cin-caption{max-width:none}
+
+html{scroll-behavior:auto;scroll-padding-top:var(--flag-header,76px)}.flagship .cin-layout{scroll-margin-top:0}.flagship .cin-viewport .cin-webgl{z-index:0}
+
+@media(max-width:779px){.flagship .cin-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.flagship .cin-actions>button{grid-column:span 3;min-width:0;padding:8px 4px;font-size:12px;letter-spacing:.025em}.flagship .cin-actions .cin-zoom-in,.flagship .cin-actions .cin-zoom-out{grid-column:span 1;min-width:44px;font-size:18px}.flagship .cin-actions .cin-reset,.flagship .cin-actions .cin-full{grid-column:span 2}.flagship .cin-viewport:fullscreen .cin-actions,.flagship .cin-viewport.is-expanded .cin-actions{padding-block:6px}}
