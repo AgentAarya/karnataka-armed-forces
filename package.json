@@ -1,0 +1,11 @@
+{
+  "name": "sentinel-xvi",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:source": "node tests/source-check.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

@@ -26,3 +26,18 @@ html.memorial-lock{overflow:hidden!important;overscroll-behavior:none;scroll-beh
 #memorial-transition .memorial-skip{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right));font:11px monospace;padding:14px;color:#d6c38e;background:#141210;border:1px solid #5b4d34;min-height:44px;z-index:5}
 @keyframes mem-black{from{opacity:0}to{opacity:1}}@keyframes mem-show{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#memorial-transition *{animation:none!important}}
+
+/* Production stability: usable scene controls, modal safety, restrained palette. */
+.flagship .cin-rail{pointer-events:auto!important;visibility:visible!important}
+.flagship .cin-step button{display:inline-flex!important;min-height:44px;align-items:center;pointer-events:auto}
+.flagship .cin-scenes{display:flex!important;flex-wrap:wrap;gap:4px;grid-column:1/-1}
+.flagship .cin-scenes button{min-width:44px;min-height:44px}
+.flagship .cin-step.active{border:1px solid #a7adb5}
+.flagship .cin-viewport.is-expanded{overscroll-behavior:contain}
+html.exhibit-fullscreen{overflow:hidden;overscroll-behavior:none}
+#quiz .quiz-item button.good{border-color:#d4b87d;color:#f2ebdd}#quiz .quiz-item button.bad{border-color:#b56f70;color:#e0a6a6}
+#cert-quiz:empty{display:none}#cert-quiz{margin:8px 0;font-size:12px}
+#mission,#dossier{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+@media(max-width:779px){.flagship .cin-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.flagship .cin-step{min-width:0}.flagship .cin-step button{font-size:11px}.flagship .cin-scenes{justify-content:center}}
+@media(max-width:360px){.flagship .cin-rail{grid-template-columns:1fr}.hero-content h1{font-size:clamp(28px,10vw,35px)}}
+@media(prefers-reduced-motion:reduce){#remembrance .flame,#remembrance .flame-stage:before{animation:none!important}}
