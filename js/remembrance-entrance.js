@@ -10,13 +10,14 @@
   if (!curtain || !flame || reducedMotion.matches || !("IntersectionObserver" in window)) return;
 
   memorial.dataset.entrance = "waiting";
+  let finished = false;
   let withinEntryBand = false;
   let flameVisible = false;
   let stopTimer;
 
-  // Finish early if the visitor scrolls past the flame, moves focus into the
-  // chapter, changes their motion preference, or leaves the page.
+  // Keep the final view available when focus or a motion preference changes.
   function finish() {
+    finished = true;
     delete memorial.dataset.entrance;
     clearTimeout(stopTimer);
     entryObserver.disconnect();
@@ -29,11 +30,18 @@
   }
 
   function start() {
-    if (memorial.dataset.entrance !== "waiting" || !withinEntryBand ||
+    if (finished || memorial.dataset.entrance === "playing" || !withinEntryBand ||
         !flameVisible || intro?.hidden === false || document.hidden) return;
     memorial.dataset.entrance = "playing";
     entryObserver.disconnect();
     stopTimer = setTimeout(finish, 4100);
+  }
+
+  function resetAfterScroll() {
+    clearTimeout(stopTimer);
+    withinEntryBand = false;
+    delete memorial.dataset.entrance;
+    entryObserver.observe(flame);
   }
 
   function onCurtainEnd(event) {
@@ -56,7 +64,7 @@
 
   const visibilityObserver = new IntersectionObserver(([entry]) => {
     flameVisible = entry.isIntersecting;
-    if (!flameVisible && memorial.dataset.entrance === "playing") finish();
+    if (!flameVisible && memorial.dataset.entrance === "playing") resetAfterScroll();
     else start();
   });
 
