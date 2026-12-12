@@ -15,14 +15,31 @@
   let flameVisible = false;
   let stopTimer;
 
+  function cueMusic(phase) {
+    memorial.dispatchEvent(new CustomEvent("sentinel:remembrance-cue", { detail: phase }));
+  }
+
+  function clearEntrance() {
+    const wasPlaying = memorial.dataset.entrance === "playing";
+    delete memorial.dataset.entrance;
+    if (wasPlaying) cueMusic("end");
+  }
+
+  function onAnimationStart(event) {
+    if (memorial.dataset.entrance !== "playing" || event.pseudoElement) return;
+    if (event.target === curtain && event.animationName === "remembrance-matte") cueMusic("black");
+    if (event.target === flame && event.animationName === "remembrance-appear") cueMusic("flame");
+  }
+
   // Keep the final view available when focus or a motion preference changes.
   function finish() {
     finished = true;
-    delete memorial.dataset.entrance;
+    clearEntrance();
     clearTimeout(stopTimer);
     entryObserver.disconnect();
     visibilityObserver.disconnect();
     memorial.removeEventListener("focusin", finish);
+    memorial.removeEventListener("animationstart", onAnimationStart);
     curtain.removeEventListener("animationend", onCurtainEnd);
     document.removeEventListener("sentinel:introclosed", start);
     document.removeEventListener("visibilitychange", onVisibilityChange);
@@ -40,7 +57,7 @@
   function resetAfterScroll() {
     clearTimeout(stopTimer);
     withinEntryBand = false;
-    delete memorial.dataset.entrance;
+    clearEntrance();
     entryObserver.observe(flame);
   }
 
@@ -69,6 +86,7 @@
   });
 
   memorial.addEventListener("focusin", finish);
+  memorial.addEventListener("animationstart", onAnimationStart);
   curtain.addEventListener("animationend", onCurtainEnd);
   document.addEventListener("sentinel:introclosed", start);
   document.addEventListener("visibilitychange", onVisibilityChange);
