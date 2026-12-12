@@ -41,3 +41,5 @@ html.exhibit-fullscreen{overflow:hidden;overscroll-behavior:none}
 @media(max-width:779px){.flagship .cin-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.flagship .cin-step{min-width:0}.flagship .cin-step button{font-size:11px}.flagship .cin-scenes{justify-content:center}}
 @media(max-width:360px){.flagship .cin-rail{grid-template-columns:1fr}.hero-content h1{font-size:clamp(28px,10vw,35px)}}
 @media(prefers-reduced-motion:reduce){#remembrance .flame,#remembrance .flame-stage:before{animation:none!important}}
+
+.music-disable[hidden]{display:none!important}.music-disable{min-height:44px;padding-inline:8px;font-size:10px}.intro-bottom{flex-wrap:wrap}
