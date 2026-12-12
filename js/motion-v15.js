@@ -4,7 +4,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)");const clamp=(x,a=0,
 const headings={roots:["01 / ORIGINS","A SHARED LEGACY"],army:["03 / INDIAN ARMY","SERVICE ON LAND"],navy:["04 / INDIAN NAVY","BEYOND THE HORIZON"],air:["05 / INDIAN AIR FORCE","INTO THE SKY"],innovation:["07 / INNOVATION","BUILT BY INGENUITY"]};
 for(const [id,[label,headline]] of Object.entries(headings)){const section=document.getElementById(id);if(!section)continue;const scene=document.createElement("div");scene.className="motion-scene";scene.setAttribute("aria-hidden","true");const inner=document.createElement("div"),a=document.createElement("span"),b=document.createElement("strong"),line=document.createElement("i");a.textContent=label;b.textContent=headline;inner.append(a,b,line);scene.append(inner);section.before(scene)}
 const items=$$(".chapter h2,.v3-stories article,.connection-card,.photo,.portraits article,.engineering article,.honours article,.v3-timeline li,.atlas-info");items.forEach(el=>el.classList.add("motion-item"));
-const scenes=$$(".motion-scene"),heroes=$$(".hero,.force-hero");$("#cert-date").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const scenes=$$(".motion-scene"),heroes=$$(".hero,.force-hero");
 let frame=0;const revealState=new WeakMap(),active=new Set(items);
 if("IntersectionObserver" in window){active.clear();const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)active.add(entry.target);else active.delete(entry.target)}schedule()},{rootMargin:"100% 0px 100% 0px"});items.forEach(el=>observer.observe(el))}
 function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
