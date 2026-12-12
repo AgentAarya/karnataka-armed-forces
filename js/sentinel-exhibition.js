@@ -22,7 +22,8 @@ menu.addEventListener("click", event => {
 });
 function node(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e}
 $("#cert-date").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-const intro = $("#intro");
+const intro=$("#intro"),canvas=$("#smoke"),ctx=canvas.getContext("2d");
+let animation=0,timer=0,runStart=0,previousOverflow="",priorFocus=null;
 const MUSIC_PREF="sentinel-music-v16-enabled",AC=window.AudioContext||window.webkitAudioContext;
 let audio=null,soundEnabled=get(MUSIC_PREF,true)!==false,soundGraph=null,musicTimer=0,nextBar=0,bar=0,noise=null,impulse=null,quiet=false,unavailable=!AC;
 let remembrancePhase = null;
@@ -64,7 +65,7 @@ function soundUI(){
  header.setAttribute("aria-label",unavailable?"Music unavailable":!soundEnabled?"Enable background music":playing?"Mute background music":"Start enabled background music");
  header.title=state==="waiting"?"Music is enabled — tap to start.":state==="playing"?"Mute soundtrack":"Enable soundtrack";
  header.dataset.audioState=state;opening.dataset.audioState=state;
- opening.textContent=unavailable?"Music unavailable":!soundEnabled?"Enable music":playing?"Mute music":"Music on · start";
+ opening.textContent=unavailable?"MUSIC UNAVAILABLE":!soundEnabled?"PLAY MUSIC":playing?"MUTE MUSIC":"MUSIC ON · TAP TO START";
  opening.setAttribute("aria-pressed",String(soundEnabled&&!unavailable));
  header.disabled=opening.disabled=unavailable;
 }
@@ -205,61 +206,13 @@ if (remembrance) {
  }
 }
 soundUI();startMusic();
-
-const enterButton = $("#enter-exhibition");
-const entryMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let entryTimer = 0;
-let previousOverflow = "";
-
-function closeIntro() {
- if (intro.hidden) return;
- clearTimeout(entryTimer);
- intro.hidden = true;
- intro.close();
- intro.classList.remove("is-entering");
- document.body.style.overflow = previousOverflow;
- $("#home h1").focus({ preventScroll: true });
- visit();
- document.dispatchEvent(new Event("sentinel:introclosed"));
-}
-
-function enterExhibition() {
- if (intro.hidden || intro.classList.contains("is-entering")) return;
- startMusic();
- if (entryMotion.matches) {
-  closeIntro();
-  return;
- }
- intro.classList.add("is-entering");
- // Allow for an interrupted transition or a browser that omits transitionend.
- entryTimer = setTimeout(closeIntro, 1300);
-}
-
-function startIntro() {
- if (!intro.hidden) return;
- previousOverflow = document.body.style.overflow;
- document.body.style.overflow = "hidden";
- window.scrollTo({ top: 0, left: 0, behavior: "instant" });
- intro.hidden = false;
- intro.showModal();
- document.documentElement.classList.remove("entry-pending");
- enterButton.focus({ preventScroll: true });
-}
-
-intro.addEventListener("cancel", event => {
- event.preventDefault();
- enterExhibition();
-});
-intro.addEventListener("transitionend", event => {
- if (event.target === intro && event.propertyName === "opacity" &&
-     intro.classList.contains("is-entering")) closeIntro();
-});
-enterButton.addEventListener("click", enterExhibition);
-$("#replay").addEventListener("click", () => {
- closeDialog(menu);
- history.replaceState(history.state, "", "#home");
- startIntro();
-});
+let bootElapsed=0,bootLast=0,bootPaused=false,bootEnding=false;const bootDuration=3800;
+function closeIntro(){if(intro.hidden)return;clearTimeout(timer);cancelAnimationFrame(animation);animation=0;intro.hidden=true;intro.classList.remove("boot-running","boot-paused","boot-exit");document.body.style.overflow=previousOverflow;document.removeEventListener("keydown",introKeys);const focus=priorFocus?.isConnected&&priorFocus!==document.body&&priorFocus.getClientRects().length?priorFocus:$(".hero .cta");focus?.focus({preventScroll:true});visit();document.dispatchEvent(new Event("sentinel:introclosed"))}
+function introKeys(e){if(e.key==="Escape")closeIntro();if(e.key==="Tab"){const buttons=$$("button",intro).filter(b=>!b.disabled),i=buttons.indexOf(document.activeElement);if(!buttons.length)return;e.preventDefault();buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus()}}
+function bootTick(t){animation=0;if(intro.hidden||bootPaused||bootEnding)return;if(bootLast)bootElapsed+=Math.min(100,t-bootLast);bootLast=t;const p=Math.min(1,bootElapsed/bootDuration);$("#boot-fill").style.transform="scaleX("+p+")";$("#boot-percent").textContent=String(Math.floor(p*100)).padStart(2,"0")+"%";const label=p<.26?"INITIALISING EXPERIENCE":p<.55?"LAND / SEA / SKY":p<.83?"OPENING HERITAGE ARCHIVE":"READY TO EXPLORE";if($("#boot-status").textContent!==label)$("#boot-status").textContent=label;if(p<1)animation=requestAnimationFrame(bootTick);else{bootEnding=true;intro.classList.add("boot-exit");timer=setTimeout(closeIntro,380)}}
+function startIntro(){if(!intro.hidden)return;previousOverflow=document.body.style.overflow;priorFocus=document.activeElement;bootElapsed=0;bootLast=0;bootPaused=false;bootEnding=false;intro.classList.remove("boot-running","boot-paused","boot-exit");$("#boot-fill").style.transform="scaleX(0)";$("#boot-percent").textContent="00%";$("#boot-status").textContent="INITIALISING EXPERIENCE";$("#pause-intro").disabled=reduce;$("#pause-intro").textContent="Ⅱ PAUSE";$("#pause-intro").setAttribute("aria-pressed","false");$("#pause-intro").setAttribute("aria-label","Pause opening");intro.hidden=false;document.body.style.overflow="hidden";document.addEventListener("keydown",introKeys);$("#skip-intro").focus({preventScroll:true});void intro.offsetWidth;intro.classList.add("boot-running");if(reduce){$("#boot-fill").style.transform="scaleX(1)";$("#boot-percent").textContent="100%";$("#boot-status").textContent="READY TO EXPLORE";timer=setTimeout(closeIntro,950)}else animation=requestAnimationFrame(bootTick);startMusic()}
+$("#pause-intro").addEventListener("click",()=>{if(reduce||intro.hidden||bootEnding)return;bootPaused=!bootPaused;intro.classList.toggle("boot-paused",bootPaused);const b=$("#pause-intro");b.textContent=bootPaused?"▶ PLAY":"Ⅱ PAUSE";b.setAttribute("aria-pressed",String(bootPaused));b.setAttribute("aria-label",bootPaused?"Resume opening":"Pause opening");cancelAnimationFrame(animation);animation=0;bootLast=0;if(!bootPaused)animation=requestAnimationFrame(bootTick)});
+$("#skip-intro").addEventListener("click",closeIntro);$("#replay").addEventListener("click",()=>{closeDialog(menu);window.scrollTo({top:0,behavior:"instant"});startIntro()});
 const archiveFragments = new Set(["roots","legends","army-story","navy-story","vikrant","seabird-deep-dive","air-story","tejas-exhibit","aircraft-photo","aircraft-credit","part-note","innovation","hal-bengaluru","drdo-bengaluru","bengaluru-ecosystem","atlas","atlas-info","honour"]);
 function routeArchiveLink() {
  const fragment = location.hash.slice(1);
@@ -267,8 +220,7 @@ function routeArchiveLink() {
 }
 window.addEventListener("hashchange", routeArchiveLink);
 routeArchiveLink();
-if (document.documentElement.classList.contains("entry-pending")) startIntro();
-else visit();
+if(!reduce&&(!location.hash||location.hash==="#home")&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward"){window.scrollTo({top:0,left:0,behavior:"instant"});startIntro()}else visit();
 $("#light-flame").addEventListener("click",()=>{$("#flame").classList.add("lit");$("#light-flame").setAttribute("aria-pressed","true");$("#light-flame").textContent="FLAME LIT";$("#tribute").textContent="We remember their service."});
 const questions = [
  ["Where did HAL help develop Tejas?", ["Karwar", "Bengaluru", "Kodagu"], 1, "HAL and the Aeronautical Development Agency worked on Tejas in Bengaluru."],
