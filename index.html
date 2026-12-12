@@ -1,4 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d0c"><meta name="description" content="Karnataka's defence heritage, an independent student exhibition by Aarya and Isaac R D."><meta name="sentinel-edition" content="XVI Cinematic Reveal"><title>SENTINEL XVI — Karnataka × Indian Armed Forces | Operation Sindoor — SENTINEL</title><link rel="icon" href="assets/sentinel-emblem.svg"><link rel="stylesheet" href="css/sentinel-v4.css?v=5"><script defer src="js/sentinel-exhibition.js"></script><link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/7/78/Tejas_in_flight.jpg"><script defer src="js/remembrance-entrance.js?v=3"></script><link rel="stylesheet" href="css/maritime-v5.css"><link rel="stylesheet" href="css/editorial-v6.css"><script defer src="js/editorial-v6.js"></script><link rel="stylesheet" href="css/boot-v10.css"><link rel="stylesheet" href="css/stability-v11.css"><link rel="stylesheet" href="css/cinematic-v12.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script><script type="module" src="js/cinematic-v16.js"></script><link rel="stylesheet" href="css/flagship-v14.css"><link rel="stylesheet" href="css/sindoor-v15.css?v=2"><link rel="stylesheet" href="css/reveal-v16.css"><link rel="stylesheet" href="css/remembrance-gold.css?v=2"><link rel="stylesheet" href="css/remembrance-entrance.css"><link rel="stylesheet" href="css/exhibition.css"></head><body class="exhibition">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0d0c"><meta name="description" content="Karnataka's defence heritage, an independent student exhibition by Aarya and Isaac R D."><meta name="sentinel-edition" content="XVI Cinematic Reveal"><title>SENTINEL XVI — Karnataka × Indian Armed Forces | Operation Sindoor — SENTINEL</title><link rel="icon" href="assets/sentinel-emblem.svg"><link rel="stylesheet" href="css/sentinel-v4.css?v=5"><script>
+  if ((!location.hash || location.hash === "#home") &&
+      performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+    document.documentElement.classList.add("entry-pending");
+    document.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.classList.remove("entry-pending");
+    }, { once: true });
+  }
+</script><script defer src="js/sentinel-exhibition.js?v=entry"></script><script defer src="js/remembrance-entrance.js?v=3"></script><link rel="stylesheet" href="css/maritime-v5.css"><link rel="stylesheet" href="css/editorial-v6.css"><script defer src="js/editorial-v6.js"></script><link rel="stylesheet" href="css/stability-v11.css"><link rel="stylesheet" href="css/cinematic-v12.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script><script type="module" src="js/cinematic-v16.js"></script><link rel="stylesheet" href="css/flagship-v14.css"><link rel="stylesheet" href="css/sindoor-v15.css?v=2"><link rel="stylesheet" href="css/reveal-v16.css"><link rel="stylesheet" href="css/remembrance-gold.css?v=2"><link rel="stylesheet" href="css/remembrance-entrance.css"><link rel="stylesheet" href="css/exhibition.css"><link rel="stylesheet" href="css/sentinel-entry.css"></head><body class="exhibition">
+<dialog id="intro" class="sentinel-entry" hidden aria-labelledby="entry-title">
+  <div class="entry-scene" aria-hidden="true">
+    <img class="entry-image" src="assets/sentinel-hangar.jpg" alt="" width="1672" height="941" fetchpriority="high">
+  </div>
+  <div class="entry-content">
+    <img class="entry-emblem" src="assets/sentinel-emblem.svg" alt="" width="48" height="48">
+    <h1 id="entry-title">Sentinel<span> XVI</span></h1>
+    <p>Karnataka × Indian Armed Forces</p>
+    <button id="enter-exhibition" type="button" autofocus>Enter exhibition <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="entry-utilities">
+    <a href="archive.html">Archive</a>
+    <button id="intro-sound" type="button" aria-pressed="true" data-audio-state="waiting">MUSIC ON · TAP TO START</button>
+  </div>
+</dialog>
+<div id="exhibition-page">
 <a class="skip-link" href="#air">Skip to the exhibition</a>
 <header class="topbar"><a class="brand" href="#home"><img class="sentinel-mark" src="assets/sentinel-emblem.svg" alt="Sentinel — original project emblem" width="64" height="64"><span>SENTINEL<small>DEFENCE HERITAGE</small></span></a><div class="header-actions"><a class="header-archive" href="archive.html">Archive</a><button id="sound" aria-pressed="true" aria-label="Start enabled background music" data-audio-state="waiting">MUSIC ON</button><button id="open-menu" aria-controls="mission" aria-expanded="false">INDEX <span>☰</span></button></div><div class="progress-track"><div id="progress-fill"></div></div></header>
 <dialog id="mission"><div class="menu-head"><span>EXHIBITION INDEX</span><button id="close-menu" aria-label="Close index">✕</button></div>
@@ -6,20 +30,12 @@
 <nav aria-label="Exhibition stops"><a href="#air" data-nav="air">HAL Tejas 3D<b aria-hidden="true">↗</b></a><a href="#navy" data-nav="navy">Aircraft Carrier 3D<b aria-hidden="true">↗</b></a><a href="#army" data-nav="army">Kodagu<b aria-hidden="true">↗</b></a><a href="#sindoor" data-nav="sindoor">Operation Sindoor<b aria-hidden="true">↗</b></a><a href="#remembrance" data-nav="remembrance">Remembrance<b aria-hidden="true">↗</b></a><a href="#challenge" data-nav="challenge">Quiz<b aria-hidden="true">↗</b></a><a href="#certificate">Certificate <b id="menu-lock">LOCKED</b></a><a href="archive.html">Archive &amp; sources <b aria-hidden="true">↗</b></a></nav>
 <button id="replay">Replay opening</button></dialog>
 <main><section id="home" class="hero exhibition-cover">
-<img class="hero-image" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Tejas_in_flight.jpg" alt="Tejas in flight" fetchpriority="high"><div class="hero-shade"></div><div class="film-grain"></div>
+<img class="hero-image" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Tejas_in_flight.jpg" alt="Tejas in flight" decoding="async"><div class="hero-shade"></div><div class="film-grain"></div>
 <div class="hero-content">
-<h1>Karnataka <span>×</span><em>Indian Armed Forces</em></h1>
+<h1 tabindex="-1">Karnataka <span>×</span><em>Indian Armed Forces</em></h1>
 <p class="exhibition-deck">A five-minute exhibition. Discover Karnataka’s role in the forces through two 3D reveals, Operation Sindoor, and a moment of remembrance.</p>
-<div class="exhibition-links"><a class="cta" href="#air">Start the exhibition</a><a class="quiet-link" href="archive.html">Explore the archive</a></div>
-</div><a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Tejas_in_flight.jpg">Photo: Indian Air Force / GODL-India ↗</a></section><div id="intro" class="intro boot-v10" hidden role="region" aria-label="Sentinel opening sequence">
-<div class="boot-atmosphere" aria-hidden="true"></div><div class="boot-floor" aria-hidden="true"></div><div class="boot-frame" aria-hidden="true"></div>
-<canvas id="smoke" hidden aria-hidden="true"></canvas>
-<div class="boot-center"><div class="boot-overline"><i></i> THE SENTINEL EXPERIENCE <i></i></div>
-<div class="boot-emblem"><div class="boot-orbit" aria-hidden="true"></div><div class="boot-orbit inner" aria-hidden="true"></div><img src="assets/sentinel-emblem.svg" width="128" height="128" alt="Sentinel exhibition emblem"><div class="boot-sweep" aria-hidden="true"></div></div>
-<h2>SENTINEL<span>.</span></h2><p class="boot-project-line">KARNATAKA × INDIAN ARMED FORCES</p><p class="boot-motto">One State. Three Forces. One Nation.</p>
-<div class="boot-progress"><div class="boot-meter"><i id="boot-fill"></i></div><div class="boot-readout"><span id="boot-status">INITIALISING EXPERIENCE</span><span id="boot-percent">00%</span></div></div><div class="boot-domains"><span>01 / LAND</span><span>02 / SEA</span><span>03 / SKY</span></div></div>
-<div class="intro-top"><span class="mono">SENTINEL / 2026</span><div class="boot-actions"><button id="pause-intro" aria-pressed="false" aria-label="Pause opening">Ⅱ PAUSE</button><button id="skip-intro">SKIP INTRO ↗</button></div></div>
-<div class="intro-bottom"><span class="mono">INDEPENDENT HERITAGE EXHIBITION</span><button id="intro-sound" aria-pressed="true" data-audio-state="waiting">MUSIC ON · TAP TO START</button></div></div>
+<div class="exhibition-links"><a class="cta" href="#air">Explore HAL Tejas</a><a class="quiet-link" href="archive.html">Explore the archive</a></div>
+</div><a class="hero-credit" href="https://commons.wikimedia.org/wiki/File:Tejas_in_flight.jpg">Photo: Indian Air Force / GODL-India ↗</a></section>
 <section id="air" class="chapter exhibition-stop exhibit-stop" data-chapter><div class="wrap">
 <section id="assembly-lab" class="cin-exhibit flagship" data-exhibit="jet" data-model="assets/models/hal_tejas.glb" aria-labelledby="jet-heading">
 <div class="exhibit-heading"><div><p class="exhibition-kicker">Air / Bengaluru</p><h2 id="jet-heading">HAL Tejas</h2></div><p>The light combat aircraft took shape through the work of India’s Aeronautical Development Agency and HAL in Bengaluru.</p></div>
@@ -51,4 +67,5 @@
 <div><strong>SENTINEL XVI</strong><p>Created by Aarya and Isaac R D · Independent school exhibition</p></div>
 <nav aria-label="Exhibition resources"><a href="archive.html#sources">Sources &amp; credits</a><a href="#home">Back to top</a><button type="button" id="reset-progress">Reset progress</button></nav></div></footer>
 <noscript><p class="exhibition-noscript">The 3D exhibits and quiz require JavaScript. <a href="archive.html">Explore the archive</a>.</p></noscript>
+</div>
 </body></html>
