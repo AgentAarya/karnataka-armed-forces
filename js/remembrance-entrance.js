@@ -1,0 +1,70 @@
+(() => {
+  "use strict";
+
+  const memorial = document.getElementById("remembrance");
+  const curtain = memorial?.querySelector(".remembrance-entrance");
+  const flame = memorial?.querySelector(".remembrance-flame");
+  const intro = document.getElementById("intro");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!curtain || !flame || reducedMotion.matches || !("IntersectionObserver" in window)) return;
+
+  memorial.dataset.entrance = "waiting";
+  let withinEntryBand = false;
+  let flameVisible = false;
+  let stopTimer;
+
+  // Finish early if the visitor scrolls past the flame, moves focus into the
+  // chapter, changes their motion preference, or leaves the page.
+  function finish() {
+    delete memorial.dataset.entrance;
+    clearTimeout(stopTimer);
+    entryObserver.disconnect();
+    visibilityObserver.disconnect();
+    memorial.removeEventListener("focusin", finish);
+    curtain.removeEventListener("animationend", onCurtainEnd);
+    document.removeEventListener("sentinel:introclosed", start);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    reducedMotion.removeEventListener?.("change", onMotionPreferenceChange);
+  }
+
+  function start() {
+    if (memorial.dataset.entrance !== "waiting" || !withinEntryBand ||
+        !flameVisible || intro?.hidden === false || document.hidden) return;
+    memorial.dataset.entrance = "playing";
+    entryObserver.disconnect();
+    stopTimer = setTimeout(finish, 4100);
+  }
+
+  function onCurtainEnd(event) {
+    if (event.target === curtain && event.animationName === "remembrance-matte") finish();
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden && memorial.dataset.entrance === "playing") finish();
+    else if (!document.hidden) start();
+  }
+
+  function onMotionPreferenceChange(event) {
+    if (event.matches) finish();
+  }
+
+  const entryObserver = new IntersectionObserver(([entry]) => {
+    withinEntryBand = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+    start();
+  }, { rootMargin: `0px 0px -${Math.round(window.innerHeight * 0.20)}px 0px`, threshold: 0.35 });
+
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    flameVisible = entry.isIntersecting;
+    if (!flameVisible && memorial.dataset.entrance === "playing") finish();
+    else start();
+  });
+
+  memorial.addEventListener("focusin", finish);
+  curtain.addEventListener("animationend", onCurtainEnd);
+  document.addEventListener("sentinel:introclosed", start);
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  reducedMotion.addEventListener?.("change", onMotionPreferenceChange);
+  entryObserver.observe(flame);
+  visibilityObserver.observe(flame);
+})();

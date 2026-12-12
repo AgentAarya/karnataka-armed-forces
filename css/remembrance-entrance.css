@@ -1,0 +1,90 @@
+/* A single candlelit entrance. The permanent memorial palette is in remembrance-gold.css. */
+.remembrance-entrance { display: none; }
+
+#remembrance .flame:not(.lit) {
+  opacity: .68;
+  filter: drop-shadow(0 0 9px #b97f344d);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #remembrance[data-entrance="waiting"] {
+    background: #0b0a08 !important;
+    border-top-color: transparent;
+  }
+
+  #remembrance[data-entrance="waiting"] :is(.remembrance-flame, .plinth),
+  #remembrance[data-entrance="waiting"] .wrap > :not(.flame-stage) {
+    opacity: 0;
+  }
+
+  #remembrance[data-entrance] .wrap > :is(button, a) { pointer-events: none; }
+
+  #remembrance[data-entrance] .flame-stage::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  #remembrance[data-entrance="playing"] {
+    z-index: 19;
+    overflow: visible;
+    background: transparent !important;
+    border-top-color: transparent;
+  }
+
+  #remembrance[data-entrance="playing"] > .remembrance-entrance {
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+    background: #000;
+    animation: remembrance-matte 3.8s linear both;
+  }
+
+  #remembrance[data-entrance="playing"] > .remembrance-entrance::after {
+    content: "";
+    position: absolute;
+    inset: 68% auto auto 50%;
+    width: min(88vw, 1000px);
+    height: min(68svh, 620px);
+    background: radial-gradient(ellipse, #b68a413b 0%, #88602c1e 37%, transparent 72%);
+    animation: remembrance-bloom 1s ease-out 1.06s both;
+  }
+
+  #remembrance[data-entrance="playing"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: var(--remembrance-background);
+    animation: remembrance-appear 1.46s ease-in-out 2.34s both;
+  }
+
+  #remembrance[data-entrance="playing"] :is(.remembrance-flame, .plinth),
+  #remembrance[data-entrance="playing"] .wrap > :not(.flame-stage) {
+    animation: remembrance-appear .64s ease-in-out var(--remembrance-delay, 2.76s) both;
+  }
+
+  #remembrance[data-entrance="playing"] .remembrance-flame { --remembrance-delay: 2.06s; }
+  #remembrance[data-entrance="playing"] .plinth { --remembrance-delay: 2.42s; }
+  #remembrance[data-entrance="playing"] .wrap > p { --remembrance-delay: 3s; }
+  #remembrance[data-entrance="playing"] .wrap > :is(button, a) { --remembrance-delay: 3.16s; }
+
+  @keyframes remembrance-matte {
+    from { opacity: 0; animation-timing-function: ease-in-out; }
+    17% { opacity: 1; }
+    60% { opacity: 1; animation-timing-function: ease-in-out; }
+    to { opacity: 0; }
+  }
+
+  @keyframes remembrance-bloom {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.48); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  @keyframes remembrance-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

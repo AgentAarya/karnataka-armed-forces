@@ -1,8 +1,9 @@
 /* SENTINEL XVI — Remembrance: antique gold and candlelight.
    Only the memorial and its own cinematic entrance are themed. */
 #remembrance.memorial {
-  background: radial-gradient(ellipse at 50% 53%, #4d3b1c55 0%, transparent 53%),
-              linear-gradient(155deg, #231e15, #15130f 62%, #1b1811) !important;
+  --remembrance-background: radial-gradient(ellipse at 50% 53%, #4d3b1c55 0%, transparent 53%),
+                            linear-gradient(155deg, #231e15, #15130f 62%, #1b1811);
+  background: var(--remembrance-background) !important;
   border-top-color: #75603a;
 }
 #remembrance .section-label { color: #d6c38e; border-color: #655334; }
@@ -51,15 +52,6 @@
 #remembrance a:focus-visible, #remembrance button:focus-visible {
   outline: 2px solid #ecd08f; outline-offset: 4px;
 }
-.motion-scene:has(+ #remembrance) { background: #15120d; border-color: #655334; }
-.motion-scene:has(+ #remembrance):before {
-  background: radial-gradient(ellipse at 45% 40%, #a5853b48, transparent 48%),
-              radial-gradient(ellipse at 75% 70%, #c3a05b26, transparent 42%);
-}
-.motion-scene:has(+ #remembrance):after { background: linear-gradient(0deg, #15120d, transparent 50%, #15120d); }
-.motion-scene:has(+ #remembrance) span { color: #d6c38e; }
-.motion-scene:has(+ #remembrance) strong { color: #f1e6ca; }
-.motion-scene:has(+ #remembrance) i { background: #bda36a; }
 @media (prefers-reduced-motion: reduce) {
   #remembrance .flame-stage:before, #remembrance .flame.lit { animation: none !important; }
   #remembrance .outline { transition: none; }
