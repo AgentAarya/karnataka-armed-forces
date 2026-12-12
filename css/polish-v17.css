@@ -43,3 +43,13 @@ html.exhibit-fullscreen{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){#remembrance .flame,#remembrance .flame-stage:before{animation:none!important}}
 
 .music-disable[hidden]{display:none!important}.music-disable{min-height:44px;padding-inline:8px;font-size:10px}.intro-bottom{flex-wrap:wrap}
+
+/* Prevent visual-width expansion during narrow viewport changes. Keep controls within their grid. */
+html,body{max-width:100%;overflow-x:clip}
+main,.chapter,.hero,.wrap,.flagship,.cin-layout,.cin-pin,.cin-rail,.cin-viewport{min-width:0;max-width:100%}
+.flagship .cin-actions{flex-wrap:wrap;max-width:100%}
+.flagship .cin-step,.flagship .cin-state,.flagship .cin-caption{min-width:0;overflow-wrap:anywhere}
+.flagship .cin-scenes{min-width:0;max-width:100%}
+.flagship .cin-viewport .cin-actions button{max-width:100%;white-space:normal}
+@media(max-width:400px){.topbar{padding-inline:8px}.brand{min-width:0}.brand .sentinel-mark{width:36px;height:36px}.header-actions{min-width:0;gap:2px}.header-actions button{white-space:normal;min-height:44px}.hero-content .force-links{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-content .force-links a{white-space:normal}.flagship .cin-actions{grid-template-columns:repeat(6,minmax(0,1fr))}.flagship .cin-actions .cin-zoom-in,.flagship .cin-actions .cin-zoom-out{min-width:0;grid-column:span 2}.flagship .cin-actions .cin-full,.flagship .cin-actions .cin-reset{grid-column:span 3}}
+@media(max-width:360px){.v4-cert .cert-sign{grid-template-columns:1fr}.hero-content h1{overflow-wrap:normal;letter-spacing:-.045em}}
