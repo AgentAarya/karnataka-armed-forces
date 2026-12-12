@@ -113,7 +113,7 @@ html.entry-pending #exhibition-page {
 }
 
 .entry-content p {
-  margin: .85rem 0 0;
+  margin: .85rem auto 0;
   color: #e5d6bd;
   font-size: clamp(.9rem, 2.6vw, 1.1rem);
 }
@@ -137,6 +137,12 @@ html.entry-pending #exhibition-page {
 
 #enter-exhibition:hover {
   background: #ebcea2;
+}
+
+.sentinel-entry #enter-exhibition:focus-visible {
+  outline: 2px solid #e7c796;
+  outline-offset: 4px;
+  box-shadow: none;
 }
 
 .entry-utilities {
@@ -170,6 +176,15 @@ html.entry-pending #exhibition-page {
 @keyframes entry-light {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+@media (min-aspect-ratio: 4/3) {
+  .entry-emblem {
+    position: absolute;
+    top: max(1.5rem, env(safe-area-inset-top));
+    left: max(1.5rem, env(safe-area-inset-left));
+    margin: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
