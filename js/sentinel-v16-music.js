@@ -16,7 +16,6 @@ const intro=$("#intro"),canvas=$("#smoke"),ctx=canvas.getContext("2d");
 let animation=0,timer=0,runStart=0,previousOverflow="",priorFocus=null;
 const MUSIC_PREF="sentinel-music-v16-enabled",AC=window.AudioContext||window.webkitAudioContext;
 let audio=null,soundEnabled=get(MUSIC_PREF,true)!==false,soundGraph=null,musicTimer=0,nextBar=0,bar=0,noise=null,impulse=null,quiet=false,unavailable=!AC;
-let remembrancePhase = null;
 const beat=60/76,barLength=beat*4,frequency=m=>440*Math.pow(2,(m-69)/12);
 // Quiet Resolve: a composed 24-bar instrumental theme, in D minor.
 // Each variation keeps a coherent harmonic arc rather than repeating a four-note phrase.
@@ -61,26 +60,7 @@ function soundUI(){
 }
 function gainNode(value=1){const n=audio.createGain();n.gain.value=value;return n}
 function panNode(pan){if(!audio.createStereoPanner)return gainNode();const n=audio.createStereoPanner();n.pan.value=pan;return n}
-function musicLevel() {
- if (remembrancePhase === "black") return 0;
- return quiet || remembrancePhase === "flame" ? .12 : .48;
-}
-function holdGain(gain, now) {
- if (typeof gain.cancelAndHoldAtTime === "function") {
-  gain.cancelAndHoldAtTime(now);
- } else {
-  const currentLevel = gain.value;
-  gain.cancelScheduledValues(now);
-  gain.setValueAtTime(currentLevel, now);
- }
-}
-function fadeMusic(duration) {
- if (!soundGraph || audio?.state !== "running") return;
- const gain = soundGraph.master.gain;
- const now = audio.currentTime;
- holdGain(gain, now);
- gain.linearRampToValueAtTime(musicLevel(), now + duration);
-}
+function musicLevel(){return quiet?.12:.48}
 function buildMusicGraph(){
  const input=gainNode(),master=gainNode(0),dry=gainNode(.88),wet=gainNode(.20);
  const compress=audio.createDynamicsCompressor();compress.threshold.value=-18;compress.knee.value=18;compress.ratio.value=3.5;compress.attack.value=.015;compress.release.value=.28;
@@ -144,7 +124,7 @@ function queue(){
 function stopSound(){
  clearInterval(musicTimer);musicTimer=0;const old=soundGraph;soundGraph=null;
  if(!audio||!old){soundUI();return}
- const now=audio.currentTime;holdGain(old.master.gain,now);old.master.gain.setTargetAtTime(0,now,.065);
+ const now=audio.currentTime;old.master.gain.cancelScheduledValues(now);old.master.gain.setTargetAtTime(0,now,.065);
  setTimeout(()=>{try{old.nodes.forEach(n=>n.disconnect())}catch{}if((!soundEnabled||document.hidden)&&!soundGraph&&audio.state==="running")audio.suspend().catch(()=>{})},360);
  soundUI();
 }
@@ -172,29 +152,7 @@ document.addEventListener("pointerup",unlockMusic,{passive:true});
 document.addEventListener("touchend",unlockMusic,{passive:true});
 document.addEventListener("keydown",unlockMusic);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSound();else if(soundEnabled)startMusic()});
-const remembrance = $("#remembrance");
-if (remembrance) {
- remembrance.addEventListener("sentinel:remembrance-cue", ({ detail }) => {
-  if (detail === "black") {
-   remembrancePhase = "black";
-   fadeMusic(.65); // The matte reaches full opacity at 17% of 3.8 seconds.
-  } else if (detail === "flame") {
-   remembrancePhase = "flame";
-   fadeMusic(1.15);
-  } else if (detail === "end" && remembrancePhase) {
-   remembrancePhase = null;
-   fadeMusic(.65);
-  }
- });
- if ("IntersectionObserver" in window) {
-  new IntersectionObserver(([entry]) => {
-   quiet = entry.isIntersecting;
-   if (!remembrancePhase && soundGraph && audio?.state === "running") {
-    soundGraph.master.gain.setTargetAtTime(musicLevel(), audio.currentTime, .65);
-   }
-  }, { threshold: .25 }).observe(remembrance);
- }
-}
+const remembrance=$("#remembrance");if(remembrance&&"IntersectionObserver" in window)new IntersectionObserver(entries=>{quiet=entries[0].isIntersecting;if(soundGraph&&audio)soundGraph.master.gain.setTargetAtTime(musicLevel(),audio.currentTime,.65)},{threshold:.25}).observe(remembrance);
 soundUI();startMusic();
 let bootElapsed=0,bootLast=0,bootPaused=false,bootEnding=false;const bootDuration=3800;
 function closeIntro(){if(intro.hidden)return;clearTimeout(timer);cancelAnimationFrame(animation);animation=0;intro.hidden=true;intro.classList.remove("boot-running","boot-paused","boot-exit");document.body.style.overflow=previousOverflow;document.removeEventListener("keydown",introKeys);const focus=priorFocus?.isConnected&&priorFocus!==document.body&&priorFocus.getClientRects().length?priorFocus:$(".hero .cta");focus?.focus({preventScroll:true});visit();document.dispatchEvent(new Event("sentinel:introclosed"))}
