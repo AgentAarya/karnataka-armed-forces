@@ -1,0 +1,7 @@
+const fs=require('node:fs');
+const h=fs.readFileSync('index.html','utf8');
+const a=fs.readFileSync('js/sentinel-v16-music.js','utf8');
+const urls=[...new Set([...h.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&')).concat([...a.matchAll(/"(https?:[^"\\]+)"/g)].map(m=>m[1]).filter(x=>!x.endsWith('/'))))].filter(x=>{try{return !!new URL(x).host}catch{return false}});
+const results=[];let cursor=0;
+async function worker(){while(cursor<urls.length){const url=urls[cursor++];let status='unreachable',destination='',error='';try{const r=await fetch(url,{redirect:'follow',signal:AbortSignal.timeout(12000),headers:{'User-Agent':'Sentinel-XVI educational link audit (GitHub repository AgentAarya/karnataka-armed-forces)','Accept':'text/html,application/pdf,*/*'}});status=r.status;destination=r.url;await r.body?.cancel()}catch(e){error=e.cause?.code||e.message}results.push({url,status,destination,error});console.log(status+' '+url+(error?' '+error:''));}}
+Promise.all(Array.from({length:6},worker)).then(()=>{fs.mkdirSync('audit-results',{recursive:true});fs.writeFileSync('audit-results/external-links.json',JSON.stringify(results,null,2));console.log('SUMMARY '+JSON.stringify({total:results.length,success:results.filter(r=>typeof r.status==='number'&&r.status>=200&&r.status<400).length,other:results.filter(r=>!(typeof r.status==='number'&&r.status>=200&&r.status<400)).length}));});

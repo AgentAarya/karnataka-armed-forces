@@ -1,0 +1,22 @@
+name: Sentinel external reference audit
+on:
+  push:
+    branches: ['audit/reference-links']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/reference-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-link-audit
+          path: audit-results/
